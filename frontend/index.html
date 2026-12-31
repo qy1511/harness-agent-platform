@@ -10,7 +10,7 @@
   <div class="app-shell">
     <aside class="sidebar">
       <div class="brand"><span class="brand-mark">智</span><div><strong>智协 Agent</strong><small>HARNESS WORKSPACE</small></div></div>
-      <button class="tenant-switch" id="tenantSwitch"><span class="tenant-dot"></span><span><b id="tenantName">星云制造 · 研发中心</b><small>Enterprise workspace</small></span><span>⌄</span></button>
+      <button class="tenant-switch" id="tenantSwitch" type="button" onclick="switchWorkspace()" title="切换本地演示账号与工作区"><span class="tenant-dot"></span><span><b id="tenantName">星云制造 · 研发中心</b><small>点击切换演示工作区</small></span><span>⌄</span></button>
       <nav class="nav">
         <button data-view="chat" class="active"><span>◌</span>工作台</button>
         <button data-view="tasks"><span>◇</span>Agent 任务</button>
@@ -22,15 +22,16 @@
         <button data-view="admin"><span>▦</span>运行控制台</button>
         <button data-view="audit"><span>◴</span>审计与证据</button>
       </nav>
-      <div class="side-note"><div class="pulse"></div><div><b>平台运行正常</b><small>BFF · Chat · Scheduler</small></div></div>
-      <div class="profile"><div class="avatar-user">丘</div><div><b id="userName">丘炀</b><small>Workspace Owner</small></div><button>•••</button></div>
+      <div class="side-note"><div class="pulse"></div><div><b>平台运行正常</b><small>BFF · Chat · Agent</small></div></div>
+      <div class="profile"><div class="avatar-user" id="userAvatar">丘</div><div><b id="userName">丘炀</b><small id="userRole">Workspace Owner</small></div></div>
     </aside>
     <main class="main">
-      <header class="topbar"><div><span class="eyebrow">ENTERPRISE KNOWLEDGE & TASK COLLABORATION</span><h1 id="viewTitle">工作台</h1></div><div class="top-actions"><span class="health"><i></i> Demo mode</span><button class="icon-btn" id="refreshBtn">↻</button><button class="user-chip">QY <span>⌄</span></button></div></header>
+      <header class="topbar"><div><span class="eyebrow">ENTERPRISE KNOWLEDGE & TASK COLLABORATION</span><h1 id="viewTitle">工作台</h1></div><div class="top-actions"><span class="health" id="providerStatus"><i></i>检查模型配置</span><button class="icon-btn" id="refreshBtn" aria-label="刷新" title="刷新">↻</button><span class="user-chip" id="userChip" aria-label="当前演示账号">QY</span></div></header>
       <section id="view" class="view"></section>
     </main>
   </div>
   <div id="toast" class="toast"></div>
+  <input id="filePicker" type="file" hidden />
   <script src="/app.js"></script>
 </body>
 </html>

@@ -1,19 +1,21 @@
 # 企业实训材料与仓库映射
 
-本仓库根据企业实训材料、`智协Agent_交互原型.html` 和演示视频整理。原型中的工作台视觉和交互顺序被保留，后端补充了可运行的多租户演示闭环。
+本仓库根据企业实训材料、`智协Agent_交互原型.html` 和演示视频整理。前端沿用了原型的工作台、Chat/Agent 模式、知识库、Skill 和产物入口。后端当前是本地可运行的单进程实现，功能边界见 [`architecture.md`](architecture.md)。
 
-| 材料 | 仓库落点 | 展示重点 |
+| 材料 | 仓库落点 | 当前实现 |
 |---|---|---|
-| `01_前端工作台与用户交互.md` | `frontend/index.html`、`frontend/app.js`、`frontend/styles.css` | 白色工作台、Chat/Agent 切换、快捷任务、上下文侧栏、任务结果 |
-| `02_BFF接入与平台治理.md` | `backend/main.py` 的身份恢复、Owner 校验、审计和 API 路由 | BFF 统一入口、租户上下文、权限边界、平台治理 |
-| `03_普通对话_上下文与记忆.md` | `context_for()`、`demo_answer()`、`/api/chat` | Context Compiler、Checkpoint、Memory、近期消息和 RAG 来源 |
-| `04_Agent调度与沙箱执行.md` | `STAGES`、`create_task()`、`advance_task()` | 持久任务、Lease、fencing token、Sandbox 阶段和产物发布 |
-| `05_Skill_RAG_工具与文件能力.md` | `/api/skills`、`/api/rag/*`、`/api/files`、`/api/artifacts/*` | Skill 安装、受控检索、文件登记、Artifact 下载 |
-| `06_管理台_测试_可靠性与部署.md` | `/api/admin/overview`、`/api/events`、`docs/architecture.md`、`docker-compose.yml` | 健康检查、容量、审计、SSE 证据和部署替换点 |
-| `智协Agent_交互原型.html` | `frontend/` | 侧栏导航、对话输入、知识库/Skill 选择和成果卡片 |
-| `3ba407fdeeec555090299bf8d69718cd.mp4` | `docs/demo-script.md` | 作为交互节奏参考，仓库用可重复的本地演示流程代替视频依赖 |
+| `01_前端工作台与用户交互.md` | `frontend/index.html`、`frontend/app.js`、`frontend/styles.css` | 工作台、Chat/Agent 切换、附件选择、上下文栏、结果和产物下载 |
+| `02_BFF接入与平台治理.md` | `backend/main.py` | FastAPI 入口、内置演示身份映射、请求级 Owner 查询、SQLite 审计记录。请求头不是生产登录凭证，未实现真实认证 |
+| `03_普通对话_上下文与记忆.md` | `context_for()`、`/api/chat`、工作台最近对话列表 | 近期消息、固定 Checkpoint/Memory 示例、本地资料检索和会话恢复；可选模型回答或根据检索片段组织的离线回答 |
+| `04_Agent调度与沙箱执行.md` | `backend/agent_runtime.py`、`POST /api/agent/run` | 一次请求同步运行本地工具流程，或通过 OpenAI 兼容工具调用驱动模型。未实现独立 Scheduler、Lease 管理器或 Sandbox |
+| `05_Skill_RAG_工具与文件能力.md` | `/api/skills`、`/api/rag/*`、`/api/files`、`/api/artifacts/*` | 本地 Skill 安装状态、Markdown 检索、受限文本文件读取、Artifact 登记和下载 |
+| `06_管理台_测试_可靠性与部署.md` | `/api/admin/overview`、`docker-compose.yml` | 当前演示账号的统计、审计查询和本地容器启动样例；不是生产可靠性或 Sandbox 部署 |
+| `智协Agent_交互原型.html` | `frontend/` | 侧栏导航、对话输入、知识库开关、Skill、附件和成果卡片 |
+| `3ba407fdeeec555090299bf8d69718cd.mp4` | `docs/demo-script.md` | 交互顺序参考；演示项目提供本地流程，不依赖该视频播放 |
 
-## 原型与演示版的关系
+## Agent 一次执行流程
 
-原型页面适合展示产品流程。这个仓库在相同工作台路径上接入了 FastAPI BFF，增加了租户隔离、任务状态、Artifact 和审计记录。模型、RAG、调度器和 Sandbox 仍然使用演示适配层，便于本地启动和答辩演示。
+前端把任务提交到 `POST /api/agent/run`。BFF 使用内置演示身份映射创建任务记录，再调用 `run_agent()`。未配置模型时，本地工具执行器按固定流程检索知识、列出并读取允许的文件、生成并保存 Markdown Artifact。模型已配置时，OpenAI 兼容接口通过工具调用请求同一组 Python 工具，最多执行六轮。两种模式都会返回任务、结果、工具轨迹和 Artifact。
+
+此流程在应用进程内同步运行。它体现了 Harness 工具边界和调用过程，但并没有启动容器、连接 Docker、运行 OpenHands 或实现隔离 Sandbox。
 
