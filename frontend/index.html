@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>智协 Agent · Harness 工作台</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand"><span class="brand-mark">智</span><div><strong>智协 Agent</strong><small>HARNESS WORKSPACE</small></div></div>
+      <button class="tenant-switch" id="tenantSwitch"><span class="tenant-dot"></span><span><b id="tenantName">星云制造 · 研发中心</b><small>Enterprise workspace</small></span><span>⌄</span></button>
+      <nav class="nav">
+        <button data-view="chat" class="active"><span>◌</span>工作台</button>
+        <button data-view="tasks"><span>◇</span>Agent 任务</button>
+        <button data-view="skills"><span>✦</span>Skill 商店</button>
+        <button data-view="installed-skills"><span>◫</span>已添加 Skill</button>
+        <button data-view="knowledge"><span>⌬</span>我的知识库</button>
+        <button data-view="files"><span>▧</span>文件与产物</button>
+        <div class="nav-label">CONTROL PLANE</div>
+        <button data-view="admin"><span>▦</span>运行控制台</button>
+        <button data-view="audit"><span>◴</span>审计与证据</button>
+      </nav>
+      <div class="side-note"><div class="pulse"></div><div><b>平台运行正常</b><small>BFF · Chat · Scheduler</small></div></div>
+      <div class="profile"><div class="avatar-user">丘</div><div><b id="userName">丘炀</b><small>Workspace Owner</small></div><button>•••</button></div>
+    </aside>
+    <main class="main">
+      <header class="topbar"><div><span class="eyebrow">ENTERPRISE KNOWLEDGE & TASK COLLABORATION</span><h1 id="viewTitle">工作台</h1></div><div class="top-actions"><span class="health"><i></i> Demo mode</span><button class="icon-btn" id="refreshBtn">↻</button><button class="user-chip">QY <span>⌄</span></button></div></header>
+      <section id="view" class="view"></section>
+    </main>
+  </div>
+  <div id="toast" class="toast"></div>
+  <script src="/app.js"></script>
+</body>
+</html>

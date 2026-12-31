@@ -1,0 +1,45 @@
+services:
+  bff:
+    build: .
+    command: python run.py
+    ports:
+      - "8090:8090"
+    environment:
+      DEMO_MODE: "true"
+      HOST: 0.0.0.0
+    volumes:
+      - ./data:/app/data
+
+  # 以下服务用于说明生产替换点。演示版默认不依赖它们，启动时也不会自动接入。
+  postgres:
+    image: postgres:16-alpine
+    profiles: [infra]
+    environment:
+      POSTGRES_DB: harness_demo
+      POSTGRES_USER: harness
+      POSTGRES_PASSWORD: harness_demo
+    ports:
+      - "5432:5432"
+
+  redis:
+    image: redis:7-alpine
+    profiles: [infra]
+    ports:
+      - "6379:6379"
+
+  minio:
+    image: minio/minio:latest
+    profiles: [infra]
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: minio
+      MINIO_ROOT_PASSWORD: minio_demo_password
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    volumes:
+      - minio-data:/data
+
+volumes:
+  minio-data:
+
